@@ -144,22 +144,6 @@ button:focus-visible{outline:3px solid var(--pill);outline-offset:3px}
 .tg.on{background:var(--pink)}
 .tg.on::after{left:33px}
 /* ---- event list screen (✕) ---- */
-.evl{position:fixed;inset:0;z-index:34;background:#f3f3f3;display:flex;flex-direction:column}
-.evl .hd{background:var(--pink);padding:calc(env(safe-area-inset-top,0px) + 2px) 18px 14px;display:flex;align-items:center;justify-content:space-between;color:#fff}
-.evl .hd h2{margin:0;font:800 16px -apple-system,"Hiragino Sans",sans-serif}
-.evl .rb{width:40px;height:40px;border-radius:50%;background:#f29bc8;border:1.5px solid rgba(255,255,255,.45);display:grid;place-items:center;color:#fff}
-.evl .rb svg{width:22px;height:22px}
-.evl .chips{display:flex;gap:11px;padding:10px 15px}
-.evl .chip{height:30px;padding:0 13px;border-radius:15px;display:grid;place-items:center;font:800 12.5px -apple-system,"Hiragino Sans",sans-serif;background:#e8e8e8;color:#8e8e93;min-width:61px;box-sizing:border-box}
-.evl .chip.on{background:var(--pink);color:#fff}
-.evl .card{margin:14px 15px 0;background:#fff;border-radius:22px;padding:15px 16px 16px;box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:pointer}
-.evl .card .t{display:flex;align-items:center;justify-content:space-between;font:800 11.5px -apple-system,"Hiragino Sans",sans-serif}
-.evl .card .k{color:var(--pink);display:flex;align-items:center;gap:9px}
-.evl .card .k i{display:inline-grid;place-items:center;width:15px;height:12px;border:1.6px solid var(--pink);border-radius:3px;font:800 6px/1 -apple-system,sans-serif;font-style:normal}
-.evl .card .c{color:#8e8e93}
-.evl .card b{display:block;margin-top:6px;font:900 21px -apple-system,"Hiragino Sans",sans-serif;color:#000}
-.evl .fab{position:absolute;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 75px);width:44px;height:44px;border-radius:50%;background:var(--pink);border:4px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.12);display:grid;place-items:center;color:#fff}
-.evl .search{position:absolute;left:26px;right:26px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);height:44px;border-radius:22px;background:#fbfbfb;box-shadow:0 4px 16px rgba(0,0,0,.08);display:flex;align-items:center;gap:10px;padding:0 17px;color:#8e8e93;font:800 13px -apple-system,"Hiragino Sans",sans-serif}
 /* iOS 26 のホーム画面アプリでは画面下（ステータスバーと同じ高さ）が描けない不具合がある。
    そのときは広告の下の余白をなくして、描ける範囲のいちばん下に広告を置く */
 /* ---- 抽選イベント設定（元アプリの画面をiPhone 11 Proのスクショから1ポイント単位で写したもの） ---- */
@@ -249,6 +233,31 @@ button:focus-visible{outline:3px solid var(--pill);outline-offset:3px}
 .app.slide{transition:transform .3s cubic-bezier(.4,0,.6,1);z-index:6}
 .evs.out{transform:translateY(100%);transition:transform .32s cubic-bezier(.4,0,.6,1);animation:none}
 .evs{animation-duration:.38s!important}
+/* ---- 抽選イベントリスト（本物の画面収録から1ポイント単位で写したもの） ---- */
+.evl{position:fixed;inset:0;z-index:34;background:#f6f3f6;font-family:-apple-system,"Hiragino Sans",sans-serif}
+.evl .hd{position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 87.5px);background:var(--pink);color:#fff}
+.evl .hd h2{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) - 2.3px);height:22px;margin:0;display:grid;place-items:center;font:700 17px -apple-system,"Hiragino Sans",sans-serif;letter-spacing:.01em}
+.evl .eic{position:absolute;top:calc(env(safe-area-inset-top,0px) - 2.6px);color:#fff;display:block}
+.evl .eicL{left:20.4px;width:26.3px;height:20.4px;top:calc(env(safe-area-inset-top,0px) - 1.2px)}
+.evl .eicR{right:20.4px;width:23.2px;height:23.2px}
+.evl .srch{position:absolute;left:17.2px;right:17.2px;top:calc(env(safe-area-inset-top,0px) + 33.3px);height:39px;border-radius:10px;background:rgba(118,118,128,.21);display:flex;align-items:center;color:rgba(255,255,255,.6);font:400 17px -apple-system,"Hiragino Sans",sans-serif}
+.evl .srch svg{width:17.5px;height:17.5px;margin:0 6px 0 8.7px;flex:none}
+.evl .chips{position:absolute;left:17.2px;top:calc(env(safe-area-inset-top,0px) + 99.5px);display:flex;gap:13.6px}
+.evl .chip{width:71.7px;height:34.5px;border-radius:17.3px;display:grid;place-items:center;font:700 15px -apple-system,"Hiragino Sans",sans-serif;background:#ece9ec;color:#979499}
+.evl .chip.on{background:var(--pink);color:#fff}
+.evl .card{position:absolute;left:18px;right:18px;top:calc(env(safe-area-inset-top,0px) + 162.6px);height:96.2px;box-sizing:border-box;background:#fff;border-radius:14px;padding:19px 18px 0 19.2px;box-shadow:0 1px 9px rgba(0,0,0,.13);cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.evl .card .t{display:flex;align-items:center;justify-content:space-between;height:16.3px;font:700 15.5px -apple-system,"Hiragino Sans",sans-serif}
+.evl .card .k{color:var(--pink);display:flex;align-items:center;gap:7px}
+.evl .card .k i{display:inline-grid;place-items:center;width:20px;height:15px;border:1.7px solid var(--pink);border-radius:3px;box-sizing:border-box;font:700 7.5px/1 -apple-system,sans-serif;font-style:normal}
+.evl .card .c{color:#918f94}
+.evl .card b{display:block;margin-top:11px;font:800 28px/1 -apple-system,"Hiragino Sans",sans-serif;color:#000}
+.evl .fab{position:absolute;left:325.3px;left:calc(100% - 76.7px);bottom:56.4px;width:58.6px;height:58.6px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4.1px #fff inset,0 2px 8px rgba(0,0,0,.12);display:grid;place-items:center;color:#fff}
+.evl .fab svg{width:21px;height:21px}
+/* カードを長押しすると出る「カテゴリーを選択」 */
+.catd{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.7)}
+.catd .box{position:absolute;left:50%;top:52.7%;transform:translate(-50%,-50%);width:342.6px;max-width:calc(100% - 59px);background:#fff;border-radius:13px;padding:32px 17.3px 31.8px;box-sizing:border-box;display:grid;row-gap:32.4px;font-family:-apple-system,"Hiragino Sans",sans-serif}
+.catd h3{position:absolute;left:0;right:0;top:-36.2px;margin:0;text-align:center;color:#fff;font:700 20px -apple-system,"Hiragino Sans",sans-serif}
+.catd button{height:53.5px;border:0;border-radius:10px;background:var(--bulk);color:var(--pink);font:700 15.5px -apple-system,"Hiragino Sans",sans-serif;cursor:pointer}
 .vpshort .adwrap{padding-bottom:0!important}
 /* iOS 18以前の見た目（元アプリはガラスの丸い背景なし・線が細め・ヘッダーが低い） */
 .classic header{padding-block:3.5px;padding-left:6px;padding-right:6.2px}
@@ -413,12 +422,17 @@ button:focus-visible{outline:3px solid var(--pill);outline-offset:3px}
 </div></div>
 
 <div class="evl" id="evl" hidden>
-  <div class="hd"><span class="rb"><svg viewBox="0 0 22 22" fill="currentColor"><path fill-rule="evenodd" d="M4 3h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm0 2.2a.8.8 0 0 0-.8.8v10c0 .44.36.8.8.8h4V5.2zm6.2 0v11.6H18a.8.8 0 0 0 .8-.8V6a.8.8 0 0 0-.8-.8z"/><rect x="4.2" y="7" width="2.8" height="1.6" rx=".8"/><rect x="4.2" y="10" width="2.8" height="1.6" rx=".8"/></svg></span><h2>抽選イベントリスト</h2><span class="rb"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="9"/><circle cx="7" cy="11" r=".9" fill="currentColor"/><circle cx="11" cy="11" r=".9" fill="currentColor"/><circle cx="15" cy="11" r=".9" fill="currentColor"/></svg></span></div>
+  <div class="hd">
+    <svg class="eic eicL" viewBox="0 0 26.3 20.4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="1.25" y="1.25" width="23.8" height="17.9" rx="3.6"/><path d="M11.2 1.25v17.9"/><path d="M4.9 6.1h2.6M4.9 9.7h2.6M4.9 13.3h2.6"/></svg>
+    <h2>抽選イベントリスト</h2>
+    <svg class="eic eicR" viewBox="0 0 23.2 23.2" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11.6" cy="11.6" r="10.6"/><circle cx="6.6" cy="11.6" r="1.35" fill="currentColor" stroke="none"/><circle cx="11.6" cy="11.6" r="1.35" fill="currentColor" stroke="none"/><circle cx="16.6" cy="11.6" r="1.35" fill="currentColor" stroke="none"/></svg>
+    <div class="srch"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="8.4" cy="8.4" r="6.6"/><path d="M13.3 13.3l5.2 5.2"/></svg>検索</div>
+  </div>
   <div class="chips"><span class="chip on">すべて</span><span class="chip">未分類</span></div>
   <div class="card" id="evCard"><div class="t"><span class="k"><i>123</i>数字の範囲</span><span class="c" id="evCount">抽選済み 0/150</span></div><b id="evTitle">抽選イベント</b></div>
-  <div class="fab"><svg viewBox="0 0 20 20" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M10 2v16M2 10h16"/></svg></div>
-  <div class="search"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6.2"/><path d="M13.2 13.2l5 5"/></svg>検索</div>
+  <div class="fab"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M10 1.8v16.4M1.8 10h16.4"/></svg></div>
 </div>
+<div class="catd" id="catd" hidden><div class="box"><h3>カテゴリーを選択</h3><button>数字の範囲</button><button>テキスト（抽選待ち）</button><button>複数賞品：数字の範囲</button><button>複数賞品：テキスト（抽選待ち）</button></div></div>
 
 
 <script>
@@ -781,7 +795,13 @@ function fromList(){ const ev=$("evl"), app=document.querySelector(".app");
   ev.classList.add("under"); app.style.transform="translateY(100%)"; void app.offsetWidth; app.classList.add("slide"); app.style.transform="";
   setTimeout(()=>{ ev.hidden=true; ev.classList.remove("under"); app.classList.remove("slide"); },320); }
 $("btnClose").onclick=()=>toList();
-$("evCard").onclick=()=>fromList();
+// 長押しで「カテゴリーを選択」（本物と同じ。押しても何も変わらず閉じるだけ）
+let lpT=0, lpDone=false;
+$("evCard").addEventListener("touchstart",()=>{ lpDone=false; clearTimeout(lpT); lpT=setTimeout(()=>{ lpDone=true; popOpen($("catd")); },500); },{passive:true});
+["touchend","touchmove","touchcancel"].forEach(t=>$("evCard").addEventListener(t,()=>clearTimeout(lpT),{passive:true}));
+$("evCard").addEventListener("contextmenu",e=>e.preventDefault());
+$("evCard").onclick=()=>{ if(lpDone){ lpDone=false; return; } fromList(); };
+$("catd").onclick=()=>{ $("catd").hidden=true; $("catd").style.background=""; $("catd").querySelector(".box").style.transform=""; window.paintBand&&paintBand(); };
 addEventListener("resize",()=>{ if(!$("ov").hidden) fit(); });
 
 /* ---------- 下の広告（架空の広告2本を交互に / 機内モード表示） ---------- */
@@ -859,7 +879,7 @@ connect();
 })();
 
 /* 自動アップデート: ホーム画面アプリが古い版を覚えていても、新しい版があれば読み直す */
-const APP_VER="20261206-2045";
+const APP_VER="20261206-2130";
 function checkUpdate(){
   if(!/github\.io$/.test(location.hostname)) return;
   fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
@@ -880,7 +900,7 @@ document.addEventListener("gesturestart",function(e){ e.preventDefault(); });
 <script>/* iPhoneの一番下（ホームバーの所）はアプリが描けず、iPhoneが「背景色」で塗る。
    暗い幕が出ている間は、幕の今の濃さ（ふわっと出る・消える途中も）を毎コマ計算して、その色で背景色を塗る */
 (function(){
-  const root=document.documentElement, body=document.body, SEL=".ov,.sheet,.cfm,.fsheet,.sdlg,.sec,.evs,.npg";
+  const root=document.documentElement, body=document.body, SEL=".ov,.sheet,.cfm,.fsheet,.sdlg,.sec,.evs,.npg,.catd";
   let run=false, idle=0, last="";
   function tick(){ const any=paintNow(); if(!any){ if(++idle>10){ run=false; return; } } else idle=0; requestAnimationFrame(tick); }
   function paintNow(){
