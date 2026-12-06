@@ -210,6 +210,13 @@ button:focus-visible{outline:3px solid var(--pill);outline-offset:3px}
 .npg .x{position:absolute;left:6px;top:0;width:43px;height:44px;border:0;background:none;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
 .npg .x svg{width:17.3px;height:17.3px}
 .npg .tx{position:absolute;right:16.7px;top:0;height:44.3px;border:0;background:none;color:#fff;font:700 17px -apple-system,"Hiragino Sans",sans-serif;padding:0;cursor:pointer;letter-spacing:.06em}
+/* 検索を押すと（iPhoneの検索と同じ）：上の「×・除外リスト・リセット」が上に消えて、検索欄が上に上がり、右に「キャンセル」が出る */
+.exl .nhd,.exl .srch,.exl .pg,.exl .cn{transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s,right .3s cubic-bezier(.2,.8,.2,1),top .3s cubic-bezier(.2,.8,.2,1)}
+.exl .cn{position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 45px);height:36px;border:0;background:none;color:#fff;font:400 17px -apple-system,"Hiragino Sans",sans-serif;padding:0;opacity:0;pointer-events:none;transform:translateX(30px)}
+.exl.sa .nhd{transform:translateY(-44px);opacity:0;pointer-events:none}
+.exl.sa .srch{top:calc(env(safe-area-inset-top,0px) + 4.2px);right:96px}
+.exl.sa .cn{top:calc(env(safe-area-inset-top,0px) + 4.2px);opacity:1;pointer-events:auto;transform:none}
+.exl.sa .pg{top:calc(env(safe-area-inset-top,0px) + 52px)}
 .exl .srch{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 45px);height:36px;border-radius:10px;background:#454754;display:flex;align-items:center;color:#898b96}
 .exl .srch svg{width:16px;height:16px;margin:0 7px 0 8px;flex:none}
 .exl .srch input{flex:1;height:100%;border:0;background:none;outline:none;color:#fff;font:400 17px -apple-system,"Hiragino Sans",sans-serif;padding:0;-webkit-appearance:none;appearance:none}
@@ -365,7 +372,7 @@ button:focus-visible{outline:3px solid var(--pill);outline-offset:3px}
 
 <div class="npg exl" id="exl" hidden>
   <div class="nhd"><button class="x" id="exX" aria-label="閉じる"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M2 2l14 14M16 2L2 16"/></svg></button><h2>除外リスト</h2><button class="tx" id="exReset">リセット</button></div>
-  <label class="srch"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8.3" cy="8.3" r="6.6"/><path d="M13.2 13.2l5.3 5.3"/></svg><input id="exQ" type="search" placeholder="検索" inputmode="numeric" autocomplete="off"></label>
+  <label class="srch"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8.3" cy="8.3" r="6.6"/><path d="M13.2 13.2l5.3 5.3"/></svg><input id="exQ" type="search" placeholder="検索" inputmode="numeric" autocomplete="off"></label><button class="cn" id="exCancel">キャンセル</button>
   <div class="pg"><p class="intro">このイベント以外で除外するアイテムを選択してください</p><div class="eg" id="exGrid"></div></div>
 </div>
 <div class="npg thm" id="thm" hidden>
@@ -701,8 +708,10 @@ function popPg(el){ el.classList.add("closing","in"); setTimeout(()=>{ el.hidden
 function drawExl(){ const mn=parseInt($("evMin").value,10)||S.min, mx=parseInt($("evMax").value,10)||S.max, q=$("exQ").value.trim(); const g=$("exGrid"); g.innerHTML="";
   for(let n=mn;n<=mx&&n-mn<2000;n++){ if(q && !String(n).includes(q)) continue; const b=document.createElement("button"); b.textContent=n; if(evTmp.exclude.includes(n)) b.classList.add("on");
     b.onclick=()=>{ const i=evTmp.exclude.indexOf(n); if(i>=0) evTmp.exclude.splice(i,1); else evTmp.exclude.push(n); b.classList.toggle("on",i<0); exlText(); }; g.appendChild(b); } }
-$("evExl").onclick=()=>{ $("exQ").value=""; drawExl(); $("exl").querySelector(".pg").scrollTop=0; pushPg($("exl")); };
+$("evExl").onclick=()=>{ $("exl").classList.remove("sa"); $("exQ").value=""; drawExl(); $("exl").querySelector(".pg").scrollTop=0; pushPg($("exl")); };
 $("exQ").addEventListener("input",drawExl);
+$("exQ").addEventListener("focus",()=>$("exl").classList.add("sa"));
+$("exCancel").onclick=()=>{ $("exQ").value=""; $("exQ").blur(); $("exl").classList.remove("sa"); drawExl(); };
 $("exX").onclick=()=>{ $("exQ").blur(); popPg($("exl")); };
 $("exReset").onclick=()=>{ evTmp.exclude=[]; exlText(); drawExl(); };
 /* テーマ */
@@ -850,7 +859,7 @@ connect();
 })();
 
 /* 自動アップデート: ホーム画面アプリが古い版を覚えていても、新しい版があれば読み直す */
-const APP_VER="20261206-1945";
+const APP_VER="20261206-2000";
 function checkUpdate(){
   if(!/github\.io$/.test(location.hostname)) return;
   fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
