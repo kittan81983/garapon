@@ -251,8 +251,23 @@ button:focus-visible{outline:3px solid var(--pill);outline-offset:3px}
 .evl .card .k i{display:inline-grid;place-items:center;width:20px;height:15px;border:1.7px solid var(--pink);border-radius:3px;box-sizing:border-box;font:700 7.5px/1 -apple-system,sans-serif;font-style:normal}
 .evl .card .c{color:#918f94}
 .evl .card b{display:block;margin-top:11px;font:800 28px/1 -apple-system,"Hiragino Sans",sans-serif;color:#000}
-.evl .fab{position:absolute;left:325.3px;left:calc(100% - 76.7px);bottom:56.4px;width:58.6px;height:58.6px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4.1px #fff inset,0 2px 8px rgba(0,0,0,.12);display:grid;place-items:center;color:#fff}
+.evl .fab{position:absolute;left:325.3px;left:calc(100% - 76.7px);bottom:calc(56.4px - var(--miss,0px));width:58.6px;height:58.6px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4.1px #fff inset,0 2px 8px rgba(0,0,0,.12);display:grid;place-items:center;color:#fff}
 .evl .fab svg{width:21px;height:21px}
+/* iOS 18以前（iPhone 11 Proなど）の本物の配置（スクショから測った値） */
+.classic .evl{background:#f4f4f4}
+.classic .evl .hd{height:calc(env(safe-area-inset-top,0px) + 96px)}
+.classic .evl .hd h2{top:calc(env(safe-area-inset-top,0px) + 10px)}
+.classic .evl .eicL{left:18.7px;width:25.3px;height:20px;top:calc(env(safe-area-inset-top,0px) + 12.3px)}
+.classic .evl .eicR{right:18.7px;width:22.3px;height:22.3px;top:calc(env(safe-area-inset-top,0px) + 11px)}
+.classic .evl .srch{left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 45px);height:36px;background:#de4b6e;background:color-mix(in srgb,var(--pink) 88%,#5a6a80)}
+.classic .evl .srch svg{margin-left:8px}
+.classic .evl .chips{left:16px;top:calc(env(safe-area-inset-top,0px) + 106px);gap:12px}
+.classic .evl .chip{width:67.3px;height:33px;border-radius:16.5px;background:#eaeaea}
+.classic .evl .chip.on{background:var(--pink)}
+.classic .evl .card .t{font-size:15px}
+.classic .evl .card{left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 165px);height:90px;padding:18.7px 17px 0 18px}
+.classic .evl .card b{margin-top:10px;font-size:27px}
+.classic .evl .fab{left:calc(100% - 71.7px);width:54.7px;height:54.7px;bottom:calc(50px - var(--miss,0px));box-shadow:0 0 0 3.5px #fff inset,0 2px 8px rgba(0,0,0,.12)}
 /* カードを長押しすると出る「カテゴリーを選択」 */
 .catd{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.7)}
 .catd .box{position:absolute;left:50%;top:52.7%;transform:translate(-50%,-50%);width:342.6px;max-width:calc(100% - 59px);background:#fff;border-radius:13px;padding:32px 17.3px 31.8px;box-sizing:border-box;display:grid;row-gap:32.4px;font-family:-apple-system,"Hiragino Sans",sans-serif}
@@ -879,7 +894,7 @@ connect();
 })();
 
 /* 自動アップデート: ホーム画面アプリが古い版を覚えていても、新しい版があれば読み直す */
-const APP_VER="20261206-2130";
+const APP_VER="20261206-2200";
 function checkUpdate(){
   if(!/github\.io$/.test(location.hostname)) return;
   fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
@@ -900,9 +915,9 @@ document.addEventListener("gesturestart",function(e){ e.preventDefault(); });
 <script>/* iPhoneの一番下（ホームバーの所）はアプリが描けず、iPhoneが「背景色」で塗る。
    暗い幕が出ている間は、幕の今の濃さ（ふわっと出る・消える途中も）を毎コマ計算して、その色で背景色を塗る */
 (function(){
-  const root=document.documentElement, body=document.body, SEL=".ov,.sheet,.cfm,.fsheet,.sdlg,.sec,.evs,.npg,.catd";
+  const root=document.documentElement, body=document.body, SEL=".evl,.ov,.sheet,.cfm,.fsheet,.sdlg,.sec,.evs,.npg,.catd";
   let run=false, idle=0, last="";
-  function tick(){ const any=paintNow(); if(!any){ if(++idle>10){ run=false; return; } } else idle=0; requestAnimationFrame(tick); }
+  function tick(){ const before=last; paintNow(); if(last===before){ if(++idle>30){ run=false; return; } } else idle=0; requestAnimationFrame(tick); }
   function paintNow(){
     const els=[...document.querySelectorAll(SEL)].filter(el=>!el.hidden).map(el=>{ const cs=getComputedStyle(el); return {cs,z:parseInt(cs.zIndex)||0}; })
       .filter(o=>o.cs.display!=="none").sort((a,b)=>a.z-b.z);
