@@ -320,8 +320,8 @@ button:focus-visible{outline:3px solid var(--pill);outline-offset:3px}
 <script>(function(){function f(){var r=document.documentElement,sh=false;try{var st=navigator.standalone||matchMedia("(display-mode: standalone)").matches,por=innerHeight>innerWidth;sh=st&&por&&(screen.height-innerHeight)>20;}catch(e){}r.classList.toggle("vpshort",sh);r.style.setProperty("--miss",(sh?screen.height-innerHeight:0)+"px");}f();addEventListener("resize",f);addEventListener("orientationchange",function(){setTimeout(f,300)});})();</script>
 <script>/* 安全装置：万一プログラムが途中で止まっても、新しい版があれば自動で読み直す */
 (function(){ var cur=null; try{ var m=document.documentElement.outerHTML.match(/APP_VER="([^"]+)"/); cur=m&&m[1]; }catch(e){}
-function chk(){ if(window.__mainOK||!/github\.io$/.test(location.hostname)) return;
-  fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){ var m=t.match(/APP_VER="([^"]+)"/); if(m&&m[1]!==cur) location.replace(location.pathname+"?v="+m[1]); }).catch(function(){}); }
+function chk(){ if(window.__mainOK||!/github\.io$/.test(location.hostname)) return; if(!cur){ try{ var mm=document.documentElement.outerHTML.match(/APP_VER="([^"]+)"/); cur=mm&&mm[1]; }catch(e){} }
+  fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){ var m=t.match(/APP_VER="([^"]+)"/); if(m&&cur&&m[1]>cur) location.replace(location.pathname+"?v="+m[1]); }).catch(function(){}); }
 setTimeout(chk,3000); setInterval(chk,15000); document.addEventListener("visibilitychange",function(){ if(!document.hidden) chk(); });
 })();</script>
 </head>
@@ -901,11 +901,15 @@ if(document.readyState==="complete") setTimeout(connect,300); else addEventListe
 })();
 
 /* 自動アップデート: ホーム画面アプリが古い版を覚えていても、新しい版があれば読み直す */
-const APP_VER="20261206-2310";
+const APP_VER="20261206-2325";
 function checkUpdate(){
   if(!/github\.io$/.test(location.hostname)) return;
   fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
-    const m=t.match(/APP_VER="([^"]+)"/); if(m && m[1]!==APP_VER && !busy && $("ov").hidden && $("sec").hidden && $("cfm").hidden){ location.replace(location.pathname+"?v="+m[1]); }
+    const m=t.match(/APP_VER="([^"]+)"/);
+    // 読み直すのは「本当に新しい版」があって、画面に何も開いていないときだけ（古い版を受け取っても戻らない・1分に1回まで）
+    const open=["ov","sec","cfm","sdlg","evl","evs","exl","thm","catd","smenu","audio"].some(id=>$(id)&&!$(id).hidden);
+    let lastR=0; try{ lastR=+sessionStorage.getItem("garapon-reload")||0; }catch(e){}
+    if(m && m[1]>APP_VER && !busy && !open && Date.now()-lastR>60000){ try{ sessionStorage.setItem("garapon-reload",Date.now()); }catch(e){} location.replace(location.pathname+"?v="+m[1]); }
   }).catch(()=>{});
 }
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden) checkUpdate(); });
