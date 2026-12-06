@@ -227,7 +227,7 @@ button:focus-visible{outline:3px solid var(--pill);outline-offset:3px}
 .exl .intro{padding-left:-1px;margin-left:-1.3px;letter-spacing:.01em}
 .exl .eg{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;margin-top:38px}
 .exl .eg button{height:50px;border:0;border-radius:11px;background:#fff;color:#454b5b;font:700 18px -apple-system,"Hiragino Sans",sans-serif;cursor:pointer;padding:0}
-.exl .eg button.on{background:var(--pink);color:#fff}
+.exl .eg button.on{background:transparent;color:#c2c1c6} /* 本物：除外した番号は白い箱が消えて、数字が薄いグレーになる */
 .thm{background:#f4f4f4}
 .thm::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 44px);background:var(--tp,var(--pink))}
 .thm .pv{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 83.7px);width:217.7px;height:217.7px;margin-left:-108.85px;border-radius:19px;background:var(--tp,var(--pink));overflow:visible;z-index:2}
@@ -859,7 +859,7 @@ connect();
 })();
 
 /* 自動アップデート: ホーム画面アプリが古い版を覚えていても、新しい版があれば読み直す */
-const APP_VER="20261206-2000";
+const APP_VER="20261206-2045";
 function checkUpdate(){
   if(!/github\.io$/.test(location.hostname)) return;
   fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
