@@ -131,8 +131,8 @@ button:focus-visible{outline:3px solid var(--pill);outline-offset:3px}
 @keyframes slideup{from{transform:translateY(100%)}}
 @keyframes fadein{from{opacity:0}}
 /* ---- settings dialog (gear) ---- */
-.sdlg{position:fixed;inset:0;z-index:37;background:rgba(0,0,0,.7);animation:fadein .2s}
-.sdlg .box{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);width:min(72.7vw,330px);background:#fff;border-radius:12px;overflow:hidden;animation:cfmin .2s ease-out;font-family:-apple-system,"Hiragino Sans",sans-serif}
+.sdlg{position:fixed;inset:0;z-index:37;background:rgba(0,0,0,.735)}
+.sdlg .box{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);width:min(72.7vw,330px);background:#fff;border-radius:12px;overflow:hidden;font-family:-apple-system,"Hiragino Sans",sans-serif}
 .sdlg h3{margin:0;height:49px;display:grid;place-items:center;font:800 15px -apple-system,"Hiragino Sans",sans-serif;border-bottom:1px solid #ececec}
 .sdlg .r{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-weight:800;font-size:11.5px;color:#111;border-bottom:1px solid #f0f0f0}
 .sdlg .r .v{color:var(--pink)}
@@ -638,7 +638,13 @@ function noMoreBox(){ $("cfm").classList.add("one"); $("cfmT").textContent="メ�
 function exhausted(){ return drawn.length>=S.slots || (pool().length===0 && !queue.length && schedFor(drawn.length+1)==null); }
 function confirmBox(title,titleColor,msg,okLabel,action){ $("cfm").classList.remove("one"); $("cfmT").textContent=title; $("cfmT").style.color=titleColor; $("cfmM").innerHTML=msg; $("cfmYes").textContent=okLabel; cfmAction=action; openCfm(); }
 // 実機の録画を1コマずつ測った出方：箱は約0.3倍から勢いよく広がってスッと止まり（約0.25秒）、背景は約0.5秒かけて暗くなる。閉じるときは一瞬で消える
-let cfmRaf=0;
+let cfmRaf=0, popRaf=0;
+// 設定の小窓も確認画面と同じ出方（箱が約0.3倍から勢いよく広がり、背景は0.5秒かけて暗くなる。閉じるときは一瞬）
+function popOpen(c){ const box=c.querySelector(".box"); cancelAnimationFrame(popRaf); const t0=performance.now();
+  const f=now=>{ const t=Math.max(0,(now-t0)/1000), s=1-.705*Math.exp(-t/.0567), d=1-Math.exp(-Math.pow((t+.0167)/.1367,1.15)), done=t>=.7;
+    box.style.transform=done?"":`translate(-50%,-50%) scale(${s.toFixed(4)})`; c.style.background=done?"":`rgba(0,0,0,${(.735*d).toFixed(4)})`;
+    window.paintBand&&paintBand(); if(!done && !c.hidden) popRaf=requestAnimationFrame(f); else if(c.hidden){ box.style.transform=""; c.style.background=""; } };
+  box.style.transform="translate(-50%,-50%) scale(.295)"; c.style.background="rgba(0,0,0,0)"; c.hidden=false; window.paintBand&&paintBand(); popRaf=requestAnimationFrame(f); }
 function openCfm(){
   const c=$("cfm"), box=c.querySelector(".box"); cancelAnimationFrame(cfmRaf);
   const t0=performance.now();
@@ -730,7 +736,7 @@ function saveS(){ try{ localStorage.setItem("garapon-settings",JSON.stringify(S)
 $("btnSort").onclick=()=>{ document.querySelectorAll("#smenu button").forEach(b=>b.classList.toggle("on",b.dataset.o===(S.order||"draw"))); $("smenu").hidden=false; };
 $("smenu").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b){ S.order=b.dataset.o; saveS(); render(); } $("smenu").hidden=true; });
 /* ⚙ 設定ダイアログ */
-$("btnSettings").onclick=()=>{ document.querySelectorAll("#sdlg .tg").forEach(t=>t.classList.toggle("on",S[t.dataset.k]!==false)); $("sdlg").hidden=false; };
+$("btnSettings").onclick=()=>{ document.querySelectorAll("#sdlg .tg").forEach(t=>t.classList.toggle("on",S[t.dataset.k]!==false)); popOpen($("sdlg")); };
 $("sdlg").addEventListener("click",e=>{ if(e.target.id==="sdlg"){ $("sdlg").hidden=true; return; } const t=e.target.closest(".tg"); if(t){ S[t.dataset.k]=!(S[t.dataset.k]!==false); t.classList.toggle("on",S[t.dataset.k]); saveS(); } });
 $("lkBack").onclick=()=>{ $("sdlg").hidden=true; };
 $("lkEvent").onclick=()=>{ $("sdlg").hidden=true; toList(()=>setTimeout(openEventSettings,430)); };
@@ -827,7 +833,7 @@ connect();
 })();
 
 /* 自動アップデート: ホーム画面アプリが古い版を覚えていても、新しい版があれば読み直す */
-const APP_VER="20261206-1900";
+const APP_VER="20261206-1920";
 function checkUpdate(){
   if(!/github\.io$/.test(location.hostname)) return;
   fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
