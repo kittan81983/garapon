@@ -749,14 +749,14 @@ const CK='<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-w
 function drawThm(){ const g=$("thGrid"); g.innerHTML="";
   const add=document.createElement("button"); add.className="add"; add.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M12 2.5v19M2.5 12h19"/></svg>'; g.appendChild(add);
   for(const c of THEMES){ const b=document.createElement("button"); b.style.background=c; b.innerHTML=CK; if(c===thSel) b.classList.add("on");
-    b.onclick=()=>{ thSel=c; g.querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); $("thm").style.setProperty("--tp",c); thPrevT=performance.now(); }; g.appendChild(b); } }
+    b.onclick=()=>{ thSel=c; g.querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); $("thm").style.setProperty("--tp",c); }; // 本物：色を変えてもプレビューの出るタイミングは変わらない g.appendChild(b); } }
 // テーマの見本：普段は回るガラポン。色を押すと本番と同じく真ん中から白い丸が広がって「プレビュー画面」＋紙吹雪、
 // 紙吹雪が消えたあと少しして、白い丸が真ん中へ縮んでガラポンに戻る（本物の動画を1コマずつ測った時間）
 let thFrozen=false;
 function thLoop(now){ const cv=$("thCv"), pv=$("thPv"); const s=pv.clientWidth, M=50, S2=s+2*M; const d=window.devicePixelRatio||1;
   if(cv.width!==Math.round(S2*d)){ cv.width=Math.round(S2*d); cv.height=Math.round(S2*d); }
   const c=cv.getContext("2d"); c.setTransform(d,0,0,d,0,0); c.clearRect(0,0,S2,S2); c.translate(M,M);
-  const dt=Math.min(.05,(now-(thLast||now))/1000); thLast=now; const pr=(now-thPrevT)/1000, pt=pr<0?99:pr%6.4; // 本物：6.4秒ごとにプレビュー画面がくり返し出る（色を押すとそこから数え直し）
+  const dt=Math.min(.05,(now-(thLast||now))/1000); thLast=now; const pr=(now-thPrevT)/1000, pt=pr<0?99:pr%6.4; // 本物：6.4秒ごとにプレビュー画面がくり返し出る（色を変えてもタイミングは同じ）
   const col=getComputedStyle($("thm")).getPropertyValue("--tp").trim()||thSel;
   const cx=s*.499, cy=s*.452, R=s*.323, hr=R*.156;
   const showing=pt<3.45; if(!showing){ thAngle+=1.57*dt; if(now-thShuf>=100){ thShuf=now; const keep=balls; initBalls(); thBalls=balls; balls=keep; } }
@@ -894,7 +894,7 @@ connect();
 })();
 
 /* 自動アップデート: ホーム画面アプリが古い版を覚えていても、新しい版があれば読み直す */
-const APP_VER="20261206-2230";
+const APP_VER="20261206-2245";
 function checkUpdate(){
   if(!/github\.io$/.test(location.hostname)) return;
   fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
