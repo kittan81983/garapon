@@ -144,7 +144,7 @@ button:focus-visible{outline:3px solid var(--pill);outline-offset:3px}
 .tg.on{background:var(--pink)}
 .tg.on::after{left:33px}
 /* ---- event list screen (✕) ---- */
-.evl{position:fixed;inset:0;z-index:34;background:#f3f3f3;display:flex;flex-direction:column;animation:fadein .15s}
+.evl{position:fixed;inset:0;z-index:34;background:#f3f3f3;display:flex;flex-direction:column}
 .evl .hd{background:var(--pink);padding:calc(env(safe-area-inset-top,0px) + 2px) 18px 14px;display:flex;align-items:center;justify-content:space-between;color:#fff}
 .evl .hd h2{margin:0;font:800 16px -apple-system,"Hiragino Sans",sans-serif}
 .evl .rb{width:40px;height:40px;border-radius:50%;background:#f29bc8;border:1.5px solid rgba(255,255,255,.45);display:grid;place-items:center;color:#fff}
@@ -236,6 +236,11 @@ button:focus-visible{outline:3px solid var(--pill);outline-offset:3px}
 .thm .tg4 button .ck{width:27px;height:27px}
 .thm .tg4 button .ck{display:none}
 .thm .tg4 button.on .ck{display:block}
+/* 画面の行き来（元アプリと同じ：抽選画面は下に下がって抽選イベントリストが出る、設定は下からせり上がる） */
+.evl.under{z-index:5;animation:none}
+.app.slide{transition:transform .3s cubic-bezier(.4,0,.6,1);z-index:6}
+.evs.out{transform:translateY(100%);transition:transform .32s cubic-bezier(.4,0,.6,1);animation:none}
+.evs{animation-duration:.38s!important}
 .vpshort .adwrap{padding-bottom:0!important}
 /* iOS 18以前の見た目（元アプリはガラスの丸い背景なし・線が細め・ヘッダーが低い） */
 .classic header{padding-block:3.5px;padding-left:6px;padding-right:6.2px}
@@ -669,7 +674,8 @@ applyTheme(S.theme);
 function exlText(){ $("evExlT").textContent=evTmp.exclude.length+" 個項目がフィルタリングされました"; }
 function openEventSettings(){ $("evName").value=S.title; $("evMin").value=S.min; $("evMax").value=S.max; $("evSlots").value=S.slots; $("evDup").classList.toggle("on",!!S.dup); $("evDupL").textContent=S.dup?"可":"不可";
   evTmp={exclude:(S.exclude||[]).slice(), theme:S.theme||"#ff3e68"}; $("evSw").style.background=evTmp.theme; exlText(); $("evs").hidden=false; }
-$("evX").onclick=()=>{ $("evs").hidden=true; };
+function closeEvs(){ const e=$("evs"); e.classList.add("out"); setTimeout(()=>{ e.hidden=true; e.classList.remove("out"); $("evTitle").textContent=S.title; $("evCount").textContent=`抽選済み ${drawn.length}/${S.max-S.min+1}`; },320); }
+$("evX").onclick=()=>closeEvs();
 $("evDup").onclick=()=>{ const on=!$("evDup").classList.contains("on"); $("evDup").classList.toggle("on",on); $("evDupL").textContent=on?"可":"不可"; };
 $("evSave").onclick=()=>{
   const mn=parseInt($("evMin").value,10), mx=parseInt($("evMax").value,10), sl=parseInt($("evSlots").value,10);
@@ -680,7 +686,7 @@ $("evSave").onclick=()=>{
   S.exclude=evTmp.exclude.filter(n=>n>=S.min&&n<=S.max); S.theme=evTmp.theme; applyTheme(S.theme);
   try{ localStorage.setItem("garapon-settings",JSON.stringify(S)); }catch(e){}
   if([S.min,S.max,S.slots].join()!==before) drawn=[];
-  $("evs").hidden=true; render(); sendState(); };
+  closeEvs(); render(); sendState(); };
 /* 右から重なって出る画面 */
 function pushPg(el){ el.classList.add("in"); el.hidden=false; void el.offsetWidth; el.classList.remove("in"); }
 function popPg(el){ el.classList.add("in"); setTimeout(()=>{ el.hidden=true; el.classList.remove("in"); },350); }
@@ -727,7 +733,7 @@ $("smenu").addEventListener("click",e=>{ const b=e.target.closest("button"); if(
 $("btnSettings").onclick=()=>{ document.querySelectorAll("#sdlg .tg").forEach(t=>t.classList.toggle("on",S[t.dataset.k]!==false)); $("sdlg").hidden=false; };
 $("sdlg").addEventListener("click",e=>{ if(e.target.id==="sdlg"){ $("sdlg").hidden=true; return; } const t=e.target.closest(".tg"); if(t){ S[t.dataset.k]=!(S[t.dataset.k]!==false); t.classList.toggle("on",S[t.dataset.k]); saveS(); } });
 $("lkBack").onclick=()=>{ $("sdlg").hidden=true; };
-$("lkEvent").onclick=()=>{ $("sdlg").hidden=true; openEventSettings(); };
+$("lkEvent").onclick=()=>{ $("sdlg").hidden=true; toList(()=>setTimeout(openEventSettings,430)); };
 $("lkPdf").onclick=()=>{}; $("lkDel").onclick=()=>{};
 /* ♪ オーディオ管理 */
 $("btnShuffle").onclick=()=>{ setAudTab("se"); $("audio").hidden=false; };
@@ -735,8 +741,15 @@ function setAudTab(t){ document.querySelectorAll("#audSeg button").forEach(b=>b.
 $("audSeg").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) setAudTab(b.dataset.t); });
 $("audClose").onclick=()=>{ $("audio").hidden=true; };
 /* ✕ 抽選イベントリスト */
-$("btnClose").onclick=()=>{ $("evTitle").textContent=S.title; $("evCount").textContent=`抽選済み ${drawn.length}/${S.max-S.min+1}`; $("evl").hidden=false; };
-$("evCard").onclick=()=>{ $("evl").hidden=true; };
+function toList(cb){ const ev=$("evl"), app=document.querySelector(".app");
+  $("evTitle").textContent=S.title; $("evCount").textContent=`抽選済み ${drawn.length}/${S.max-S.min+1}`;
+  ev.classList.add("under"); ev.hidden=false; app.classList.add("slide"); void app.offsetWidth; app.style.transform="translateY(100%)";
+  setTimeout(()=>{ ev.classList.remove("under"); app.classList.remove("slide"); app.style.transform=""; cb&&cb(); },320); }
+function fromList(){ const ev=$("evl"), app=document.querySelector(".app");
+  ev.classList.add("under"); app.style.transform="translateY(100%)"; void app.offsetWidth; app.classList.add("slide"); app.style.transform="";
+  setTimeout(()=>{ ev.hidden=true; ev.classList.remove("under"); app.classList.remove("slide"); },320); }
+$("btnClose").onclick=()=>toList();
+$("evCard").onclick=()=>fromList();
 addEventListener("resize",()=>{ if(!$("ov").hidden) fit(); });
 
 /* ---------- 下の広告（架空の広告2本を交互に / 機内モード表示） ---------- */
@@ -814,7 +827,7 @@ connect();
 })();
 
 /* 自動アップデート: ホーム画面アプリが古い版を覚えていても、新しい版があれば読み直す */
-const APP_VER="20261206-1730";
+const APP_VER="20261206-1800";
 function checkUpdate(){
   if(!/github\.io$/.test(location.hostname)) return;
   fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
