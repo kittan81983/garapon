@@ -273,6 +273,9 @@ button:focus-visible{outline:3px solid var(--pill);outline-offset:3px}
 .catd .box{position:absolute;left:50%;top:52.7%;transform:translate(-50%,-50%);width:342.6px;max-width:calc(100% - 59px);background:#fff;border-radius:13px;padding:32px 17.3px 31.8px;box-sizing:border-box;display:grid;row-gap:32.4px;font-family:-apple-system,"Hiragino Sans",sans-serif}
 .catd h3{position:absolute;left:0;right:0;top:-36.2px;margin:0;text-align:center;color:#fff;font:700 20px -apple-system,"Hiragino Sans",sans-serif}
 .catd button{height:53.5px;border:0;border-radius:10px;background:var(--bulk);color:var(--pink);font:700 15.5px -apple-system,"Hiragino Sans",sans-serif;cursor:pointer}
+/* 設定の中身は、上や下に引っぱるとiPhoneらしくビヨンと伸びて戻る（本物と同じ）。中身が短くても伸びるように1pxだけ長くする */
+.evs .pg,.exl .pg,.thm .tsc{overscroll-behavior-y:auto}
+.bnc{min-height:calc(100% + 1px)}
 .vpshort .adwrap{padding-bottom:0!important}
 /* iOS 18以前の見た目（元アプリはガラスの丸い背景なし・線が細め・ヘッダーが低い） */
 .classic header{padding-block:3.5px;padding-left:6px;padding-right:6.2px}
@@ -901,7 +904,7 @@ if(document.readyState==="complete") setTimeout(connect,300); else addEventListe
 })();
 
 /* 自動アップデート: ホーム画面アプリが古い版を覚えていても、新しい版があれば読み直す */
-const APP_VER="20261206-2325";
+const APP_VER="20261206-2340";
 function checkUpdate(){
   if(!/github\.io$/.test(location.hostname)) return;
   fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
@@ -916,12 +919,13 @@ document.addEventListener("visibilitychange",()=>{ if(!document.hidden) checkUpd
 setTimeout(checkUpdate,1500);
 setInterval(()=>{ if(!document.hidden) checkUpdate(); },20000); // 開きっぱなしでも20秒ごとに新しい版を確認
 window.__mainOK=1;
+document.querySelectorAll(".evs .pg,.exl .pg,.thm .tsc").forEach(pg=>{ const w=document.createElement("div"); w.className="bnc"; while(pg.firstChild) w.appendChild(pg.firstChild); pg.appendChild(w); });
 
 })();
 </script>
 <script>if(document.documentElement.classList.contains("classic")){ document.querySelectorAll("#btnShuffle rect").forEach((r,i)=>{ if(i<3){ r.setAttribute("height","1.7"); r.setAttribute("rx",".85"); r.setAttribute("y",String(+r.getAttribute("y")+.25)); } }); }</script>
 <script>/* 画面が引っぱられて動かないように（スクロールはマスの所と設定画面だけ） */
-document.addEventListener("touchmove",function(e){ if(e.touches.length>1 || !e.target.closest || !e.target.closest("main,.sec,input,textarea,select")) e.preventDefault(); },{passive:false});
+document.addEventListener("touchmove",function(e){ if(e.touches.length>1 || !e.target.closest || !e.target.closest("main,.sec,input,textarea,select,.evs .pg,.exl .pg,.thm .tsc")) e.preventDefault(); },{passive:false});
 document.addEventListener("gesturestart",function(e){ e.preventDefault(); });
 </script>
 <script>/* iPhoneの一番下（ホームバーの所）はアプリが描けず、iPhoneが「背景色」で塗る。
