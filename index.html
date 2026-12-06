@@ -756,7 +756,7 @@ let thFrozen=false;
 function thLoop(now){ const cv=$("thCv"), pv=$("thPv"); const s=pv.clientWidth, M=50, S2=s+2*M; const d=window.devicePixelRatio||1;
   if(cv.width!==Math.round(S2*d)){ cv.width=Math.round(S2*d); cv.height=Math.round(S2*d); }
   const c=cv.getContext("2d"); c.setTransform(d,0,0,d,0,0); c.clearRect(0,0,S2,S2); c.translate(M,M);
-  const dt=Math.min(.05,(now-(thLast||now))/1000); thLast=now; const pt=thPrevT?(now-thPrevT)/1000:99;
+  const dt=Math.min(.05,(now-(thLast||now))/1000); thLast=now; const pr=(now-thPrevT)/1000, pt=pr<0?99:pr%6.4; // 本物：6.4秒ごとにプレビュー画面がくり返し出る（色を押すとそこから数え直し）
   const col=getComputedStyle($("thm")).getPropertyValue("--tp").trim()||thSel;
   const cx=s*.499, cy=s*.452, R=s*.323, hr=R*.156;
   const showing=pt<3.45; if(!showing){ thAngle+=1.57*dt; if(now-thShuf>=100){ thShuf=now; const keep=balls; initBalls(); thBalls=balls; balls=keep; } }
@@ -780,9 +780,9 @@ function thLoop(now){ const cv=$("thCv"), pv=$("thPv"); const s=pv.clientWidth, 
       c.translate(cx,cy); c.scale(sc,sc); c.translate(-cx,-cy);
       if(ca>0){ c.globalAlpha=ca; for(const [cc,pts] of CONF){ c.fillStyle=cc; c.beginPath(); for(let i=0;i<pts.length;i+=2){ const x=pts[i]*s, y=pts[i+1]*s; i?c.lineTo(x,y):c.moveTo(x,y);} c.closePath(); c.fill(); } c.globalAlpha=1; }
       c.fillStyle=col; c.font='800 25px "Hiragino Sans",-apple-system,sans-serif'; c.textAlign="center"; c.textBaseline="middle"; c.fillText("プレビュー画面",cx,cy); c.restore(); }
-  } else thPrevT=0;
+  }
   if(!$("thm").hidden) thRaf=requestAnimationFrame(thLoop); }
-$("evThm").onclick=()=>{ thSel=evTmp.theme; $("thm").style.setProperty("--tp",thSel); thPrevT=0; drawThm(); $("thm").querySelector(".tsc").scrollTop=0; pushPg($("thm")); cancelAnimationFrame(thRaf); thLast=0; thRaf=requestAnimationFrame(thLoop); };
+$("evThm").onclick=()=>{ thSel=evTmp.theme; $("thm").style.setProperty("--tp",thSel); thPrevT=performance.now()+2950; drawThm(); $("thm").querySelector(".tsc").scrollTop=0; pushPg($("thm")); cancelAnimationFrame(thRaf); thLast=0; thRaf=requestAnimationFrame(thLoop); };
 $("thX").onclick=()=>{ popPg($("thm")); };
 $("thOk").onclick=()=>{ evTmp.theme=thSel; $("evSw").style.background=thSel; popPg($("thm")); };
 $("inRoom").addEventListener("change",()=>{ const rc=$("inRoom").value.trim().toUpperCase(); if(rc!==room) setRoom(rc); });
@@ -894,7 +894,7 @@ connect();
 })();
 
 /* 自動アップデート: ホーム画面アプリが古い版を覚えていても、新しい版があれば読み直す */
-const APP_VER="20261206-2200";
+const APP_VER="20261206-2230";
 function checkUpdate(){
   if(!/github\.io$/.test(location.hostname)) return;
   fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
