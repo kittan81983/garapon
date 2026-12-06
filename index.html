@@ -162,6 +162,43 @@ button:focus-visible{outline:3px solid var(--pill);outline-offset:3px}
 .evl .search{position:absolute;left:26px;right:26px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);height:44px;border-radius:22px;background:#fbfbfb;box-shadow:0 4px 16px rgba(0,0,0,.08);display:flex;align-items:center;gap:10px;padding:0 17px;color:#8e8e93;font:800 13px -apple-system,"Hiragino Sans",sans-serif}
 /* iOS 26 のホーム画面アプリでは画面下（ステータスバーと同じ高さ）が描けない不具合がある。
    そのときは広告の下の余白をなくして、描ける範囲のいちばん下に広告を置く */
+/* ---- 抽選イベント設定（元アプリの画面をiPhone 11 Proのスクショから1ポイント単位で写したもの） ---- */
+.evs{position:fixed;inset:0;z-index:38;background:#363947;font-family:-apple-system,"Hiragino Sans",sans-serif;animation:slideup .32s cubic-bezier(.2,.8,.2,1)}
+.evs .hd{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);height:44.3px;color:#fff}
+.evs .hd h2{position:absolute;left:0;right:0;top:0;height:44.3px;margin:0;display:grid;place-items:center;font:700 17px -apple-system,"Hiragino Sans",sans-serif;letter-spacing:.01em;pointer-events:none}
+.evs .x{position:absolute;left:6px;top:0;width:43px;height:44px;border:0;background:none;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+.evs .x svg{width:17.3px;height:17.3px}
+.evs .fd{position:absolute;left:275px;left:calc(100% - 100px);top:12.4px;width:24px;height:19.3px;color:#fff}
+.evs .fd svg{width:24px;height:19.3px;display:block}
+.evs .sv{position:absolute;right:16.7px;top:0;height:44.3px;border:0;background:none;color:#fff;font:700 17px -apple-system,"Hiragino Sans",sans-serif;padding:0;cursor:pointer}
+.evs .pg{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 44.3px);bottom:env(safe-area-inset-bottom,0px);background:#f4f4f4;border-radius:13px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18.7px 20px 30px}
+.vpshort .evs .pg{bottom:0;border-radius:13px 13px 0 0}
+.evs .lb{height:20px;line-height:20px;font-size:15px;font-weight:700;color:#8e8e93;padding-left:.7px;display:flex;align-items:center;margin-bottom:8.4px}
+.evs .lb.g2{margin-top:27.7px}
+.evs .lb.g{margin-top:35.4px}
+.evs .lb.c{justify-content:center;padding-left:0}
+.evs .qi{width:15px;height:15px;border:1.7px solid #8e8e93;border-radius:50%;box-sizing:border-box;margin-left:10.5px;display:grid;place-items:center;font:800 10px/1 -apple-system,sans-serif;font-style:normal;color:#8e8e93}
+.evs .qi::after{content:"?"}
+.evs .bx{height:50px;background:#fff;border-radius:11px;display:flex;align-items:center;box-sizing:border-box}
+.evs .bx.sm{width:199.7px;margin:0 auto}
+.evs .bx input{width:100%;height:100%;border:0;background:none;outline:none;font:700 17px -apple-system,"Hiragino Sans",sans-serif;color:#454b5b;padding:0 12.7px;border-radius:11px;-webkit-appearance:none;appearance:none;margin:0}
+.evs .bx input[type=number]{text-align:center;font-size:19.5px;padding:0;-moz-appearance:textfield}
+.evs .bx input::-webkit-outer-spin-button,.evs .bx input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.evs .rg{display:flex;align-items:center}
+.evs .rg .bx{flex:0 0 calc((100% - 46px)/2)}
+.evs .ds{flex:1;display:grid;place-items:center}
+.evs .ds::after{content:"";width:14.7px;height:3.3px;border-radius:2px;background:#8e8e93}
+.evs .bx.row{justify-content:space-between;padding:0 21px 0 12.7px;font:700 17px -apple-system,"Hiragino Sans",sans-serif;color:#454b5b;white-space:nowrap}
+.evs .cv{width:10.5px;height:10.5px;border-right:3px solid #454b5b;border-bottom:3px solid #454b5b;transform:rotate(-45deg);margin-right:3px;flex:none}
+.evs .bx.tm{justify-content:space-between;padding:0 18px 0 28px}
+.evs .sw{width:122.3px;height:26px;border-radius:5px;background:var(--pink)}
+.evs .bx.sm.row{padding:0 14px 0 16.6px;font-size:15px}
+.evs .nk{font-weight:700;color:#454b5b}
+.evs .tgl{width:51px;height:31px;border-radius:16px;border:0;background:#e9e9ea;position:relative;padding:0;cursor:pointer;transition:background .2s}
+.evs .tgl::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .2s}
+.evs .tgl.on{background:#34c759}
+.evs .tgl.on::after{transform:translateX(20px)}
+.sec select{font:700 15px -apple-system,sans-serif;padding:8px;border-radius:8px;border:0;background:#2a2a30;color:#fff;margin-left:8px}
 .vpshort .adwrap{padding-bottom:0!important}
 /* iOS 18以前の見た目（元アプリはガラスの丸い背景なし・線が細め・ヘッダーが低い） */
 .classic header{padding-block:3.5px;padding-left:6px;padding-right:6.2px}
@@ -256,9 +293,31 @@ button:focus-visible{outline:3px solid var(--pill);outline-offset:3px}
     <div class="warn" id="bnW"></div>
     <div class="chips" id="bnList"></div>
   </div>
+  <div class="box">
+    <div class="lbl">連携コード・広告</div>
+    <div class="in"><input id="inRoom" type="text" autocapitalize="characters" autocomplete="off" placeholder="連携コード" style="text-transform:uppercase"><select id="inAd"><option value="ads">普通の広告</option><option value="offline">機内モード表示</option><option value="none">なし</option></select></div>
+  </div>
   <p class="note">チップをタップすると消せます。今は <b id="scNow">0</b> 回目まで出ています（次は <b id="scNext">1</b> 回目）。</p>
   <div class="row2"><button id="scClear">回の設定を全部消す</button><button class="close" id="scClose">閉じる</button></div>
   <div class="dbg" id="scDbg"></div>
+</div>
+
+<div class="evs" id="evs" hidden>
+  <div class="hd"><button class="x" id="evX" aria-label="閉じる"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M2 2l14 14M16 2L2 16"/></svg></button><h2>抽選イベント設定</h2><span class="fd"><svg viewBox="0 0 24 19.3" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M1.2 3.4a2.2 2.2 0 0 1 2.2-2.2h5.4l2.4 2.6h9.4a2.2 2.2 0 0 1 2.2 2.2v10.5a2.2 2.2 0 0 1-2.2 2.2H3.4a2.2 2.2 0 0 1-2.2-2.2z"/><path d="M1.2 7.2h21.6"/></svg></span><button class="sv" id="evSave">保存</button></div>
+  <div class="pg">
+    <div class="lb">イベント名</div>
+    <div class="bx"><input id="evName" type="text" autocomplete="off"></div>
+    <div class="lb g2">数字の範囲<i class="qi"></i></div>
+    <div class="rg"><div class="bx"><input id="evMin" type="number" inputmode="numeric"></div><span class="ds"></span><div class="bx"><input id="evMax" type="number" inputmode="numeric"></div></div>
+    <div class="lb g">除外リスト<i class="qi"></i></div>
+    <div class="bx row"><span>0 個項目がフィルタリングされました</span><i class="cv"></i></div>
+    <div class="lb g c">テーマ<i class="qi"></i></div>
+    <div class="bx sm tm"><span class="sw"></span><i class="cv"></i></div>
+    <div class="lb g c">重複抽選可能<i class="qi"></i></div>
+    <div class="bx sm row"><span class="nk" id="evDupL">不可</span><button class="tgl" id="evDup" aria-label="重複抽選可能"></button></div>
+    <div class="lb g c">抽選回数<i class="qi"></i></div>
+    <div class="bx sm"><input id="evSlots" type="number" inputmode="numeric"></div>
+  </div>
 </div>
 
 <div class="cfm" id="cfm" hidden>
@@ -301,18 +360,6 @@ button:focus-visible{outline:3px solid var(--pill);outline-offset:3px}
   <div class="search"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6.2"/><path d="M13.2 13.2l5 5"/></svg>検索</div>
 </div>
 
-<div class="sheet" id="sheet" hidden>
-  <div class="panel">
-    <h2>設定</h2>
-    <div class="row"><label for="inTitle">タイトル</label><input id="inTitle" type="text" style="width:160px;text-align:left"></div>
-    <div class="row"><label for="inMin">最小の番号</label><input id="inMin" type="number" inputmode="numeric"></div>
-    <div class="row"><label for="inMax">最大の番号</label><input id="inMax" type="number" inputmode="numeric"></div>
-    <div class="row"><label for="inSlots">マスの数</label><input id="inSlots" type="number" inputmode="numeric"></div>
-    <div class="row"><label for="inRoom">連携コード</label><input id="inRoom" type="text" autocapitalize="characters" autocomplete="off" style="width:130px;text-align:left;text-transform:uppercase"></div>
-    <div class="row"><label for="inAd">広告</label><select id="inAd" style="font:700 15px var(--font);padding:8px 10px;border:1.5px solid #e2e2e4;border-radius:8px;background:#fff;color:var(--ink)"><option value="ads">普通の広告</option><option value="offline">機内モード表示</option><option value="none">なし</option></select></div>
-    <button class="ok" id="btnOk">保存してリセット</button>
-  </div>
-</div>
 
 <script>
 (() => {
@@ -562,16 +609,19 @@ $("cfmNo").onclick=()=>{ closeCfm(); cfmAction=null; };
 $("cfmYes").onclick=()=>{ closeCfm(); const a=cfmAction; cfmAction=null; a&&a(); };
 
 /* settings */
-function openEventSettings(){ $("inTitle").value=S.title; $("inMin").value=S.min; $("inMax").value=S.max; $("inSlots").value=S.slots; $("inRoom").value=room; $("inAd").value=S.ad||"ads"; $("sheet").hidden=false; };
-$("sheet").addEventListener("click",e=>{ if(e.target.id==="sheet") $("sheet").hidden=true; });
-$("btnOk").onclick=()=>{
-  const mn=parseInt($("inMin").value,10), mx=parseInt($("inMax").value,10), sl=parseInt($("inSlots").value,10);
+function openEventSettings(){ $("evName").value=S.title; $("evMin").value=S.min; $("evMax").value=S.max; $("evSlots").value=S.slots; $("evDup").classList.toggle("on",!!S.dup); $("evDupL").textContent=S.dup?"可":"不可"; $("evs").hidden=false; }
+$("evX").onclick=()=>{ $("evs").hidden=true; };
+$("evDup").onclick=()=>{ const on=!$("evDup").classList.contains("on"); $("evDup").classList.toggle("on",on); $("evDupL").textContent=on?"可":"不可"; };
+$("evSave").onclick=()=>{
+  const mn=parseInt($("evMin").value,10), mx=parseInt($("evMax").value,10), sl=parseInt($("evSlots").value,10);
+  const before=[S.min,S.max,S.slots].join();
   if(isFinite(mn)&&isFinite(mx)&&mx>mn){ S.min=mn; S.max=mx; }
   if(isFinite(sl)&&sl>0&&sl<=400) S.slots=sl;
-  S.title=$("inTitle").value.trim()||S.title;
-  const rc=$("inRoom").value.trim().toUpperCase(); if(rc!==room){ setRoom(rc); }
+  S.title=$("evName").value.trim()||S.title; S.dup=$("evDup").classList.contains("on");
   try{ localStorage.setItem("garapon-settings",JSON.stringify(S)); }catch(e){}
-  drawn=[]; $("sheet").hidden=true; render(); sendState(); };
+  if([S.min,S.max,S.slots].join()!==before) drawn=[];
+  $("evs").hidden=true; render(); sendState(); };
+$("inRoom").addEventListener("change",()=>{ const rc=$("inRoom").value.trim().toUpperCase(); if(rc!==room) setRoom(rc); });
 function saveS(){ try{ localStorage.setItem("garapon-settings",JSON.stringify(S)); }catch(e){} }
 /* ↑↓ 並び順メニュー */
 $("btnSort").onclick=()=>{ document.querySelectorAll("#smenu button").forEach(b=>b.classList.toggle("on",b.dataset.o===(S.order||"draw"))); $("smenu").hidden=false; };
@@ -663,10 +713,11 @@ connect();
   };
   $("scClear").onclick=()=>{ sched={}; srev++; sendState(); drawSec(); };
   $("scClose").onclick=()=>{ $("sec").hidden=true; };
+  new MutationObserver(()=>{ if(!$("sec").hidden){ $("inRoom").value=room; $("inAd").value=S.ad||"ads"; } }).observe($("sec"),{attributes:true,attributeFilter:["hidden"]});
 })();
 
 /* 自動アップデート: ホーム画面アプリが古い版を覚えていても、新しい版があれば読み直す */
-const APP_VER="20261119-2040";
+const APP_VER="20261206-1630";
 function checkUpdate(){
   if(!/github\.io$/.test(location.hostname)) return;
   fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
@@ -687,7 +738,7 @@ document.addEventListener("gesturestart",function(e){ e.preventDefault(); });
 <script>/* iPhoneの一番下（ホームバーの所）はアプリが描けず、iPhoneが「背景色」で塗る。
    暗い幕が出ている間は、幕の今の濃さ（ふわっと出る・消える途中も）を毎コマ計算して、その色で背景色を塗る */
 (function(){
-  const root=document.documentElement, body=document.body, SEL=".ov,.sheet,.cfm,.fsheet,.sdlg,.sec";
+  const root=document.documentElement, body=document.body, SEL=".ov,.sheet,.cfm,.fsheet,.sdlg,.sec,.evs";
   let run=false, idle=0, last="";
   function tick(){ const any=paintNow(); if(!any){ if(++idle>10){ run=false; return; } } else idle=0; requestAnimationFrame(tick); }
   function paintNow(){
