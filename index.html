@@ -202,8 +202,9 @@ button:focus-visible{outline:3px solid var(--pill);outline-offset:3px}
 .evs .tgl.on::after{transform:translateX(20px)}
 .sec select{font:700 15px -apple-system,sans-serif;padding:8px;border-radius:8px;border:0;background:#2a2a30;color:#fff;margin-left:8px}
 /* ---- 除外リスト・テーマ（抽選イベント設定から右から重なって出る画面） ---- */
-.npg{position:fixed;inset:0;z-index:39;background:#363947;font-family:-apple-system,"Hiragino Sans",sans-serif;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.npg.in{transform:translateX(100%)}
+.npg{position:fixed;inset:0;z-index:39;background:#363947;font-family:-apple-system,"Hiragino Sans",sans-serif;transition:transform .34s cubic-bezier(.2,.8,.2,1)}
+.npg.closing{transition:transform .3s cubic-bezier(.4,0,.6,1)}
+.npg.in{transform:translateY(100%)}
 .npg .nhd{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);height:44.3px;color:#fff}
 .npg .nhd h2{position:absolute;inset:0;margin:0;display:grid;place-items:center;font:700 17px -apple-system,"Hiragino Sans",sans-serif;pointer-events:none}
 .npg .x{position:absolute;left:6px;top:0;width:43px;height:44px;border:0;background:none;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
@@ -222,11 +223,11 @@ button:focus-visible{outline:3px solid var(--pill);outline-offset:3px}
 .exl .eg button.on{background:var(--pink);color:#fff}
 .thm{background:#f4f4f4}
 .thm::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 44px);background:var(--tp,var(--pink))}
-.thm .pv{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 83.7px);width:217.7px;height:217.7px;margin-left:-108.85px;border-radius:19px;background:var(--tp,var(--pink));overflow:hidden;z-index:2}
-.thm .pv canvas{position:absolute;inset:0;width:100%;height:100%}
+.thm .pv{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 83.7px);width:217.7px;height:217.7px;margin-left:-108.85px;border-radius:19px;background:var(--tp,var(--pink));overflow:visible;z-index:2}
+.thm .pv canvas{position:absolute;left:-50px;top:-50px;width:calc(100% + 100px);height:calc(100% + 100px)}
 .thm .pv .pvt{position:absolute;inset:0;display:none;place-items:center;font:800 25px "Hiragino Sans",-apple-system,sans-serif;color:var(--tp,var(--pink));letter-spacing:.02em}
-.thm .pv.prev{background:#fff;overflow:visible}
-.thm .pv.prev .pvt{display:grid}
+
+
 .thm .tsc{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 325.3px);bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16.7px 16px 40px}
 .thm .intro{font-size:18.5px;line-height:24.7px;text-align:center;padding:0 52px;font-weight:800}
 .thm .tg4{display:grid;grid-template-columns:repeat(4,79.7px);justify-content:space-between;row-gap:10.3px;margin-top:10.7px}
@@ -695,7 +696,7 @@ $("evSave").onclick=()=>{
   closeEvs(); render(); sendState(); setTimeout(fromList,320+380); }; // 保存のときは、リストが一瞬見えたあと抽選画面が下からせり上がって戻る（×のときはリストのまま）
 /* 右から重なって出る画面 */
 function pushPg(el){ el.classList.add("in"); el.hidden=false; void el.offsetWidth; el.classList.remove("in"); }
-function popPg(el){ el.classList.add("in"); setTimeout(()=>{ el.hidden=true; el.classList.remove("in"); },350); }
+function popPg(el){ el.classList.add("closing","in"); setTimeout(()=>{ el.hidden=true; el.classList.remove("in","closing"); },300); }
 /* 除外リスト */
 function drawExl(){ const mn=parseInt($("evMin").value,10)||S.min, mx=parseInt($("evMax").value,10)||S.max, q=$("exQ").value.trim(); const g=$("exGrid"); g.innerHTML="";
   for(let n=mn;n<=mx&&n-mn<2000;n++){ if(q && !String(n).includes(q)) continue; const b=document.createElement("button"); b.textContent=n; if(evTmp.exclude.includes(n)) b.classList.add("on");
@@ -711,21 +712,37 @@ function drawThm(){ const g=$("thGrid"); g.innerHTML="";
   const add=document.createElement("button"); add.className="add"; add.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M12 2.5v19M2.5 12h19"/></svg>'; g.appendChild(add);
   for(const c of THEMES){ const b=document.createElement("button"); b.style.background=c; b.innerHTML=CK; if(c===thSel) b.classList.add("on");
     b.onclick=()=>{ thSel=c; g.querySelectorAll("button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); $("thm").style.setProperty("--tp",c); thPrevT=performance.now(); }; g.appendChild(b); } }
-function thLoop(now){ const cv=$("thCv"), pv=$("thPv"); const s=pv.clientWidth; const d=window.devicePixelRatio||1; if(cv.width!==Math.round(s*d)){ cv.width=Math.round(s*d); cv.height=Math.round(s*d); }
-  const c=cv.getContext("2d"); c.setTransform(d,0,0,d,0,0); c.clearRect(0,0,s,s);
+// テーマの見本：普段は回るガラポン。色を押すと本番と同じく真ん中から白い丸が広がって「プレビュー画面」＋紙吹雪、
+// 紙吹雪が消えたあと少しして、白い丸が真ん中へ縮んでガラポンに戻る（本物の動画を1コマずつ測った時間）
+let thFrozen=false;
+function thLoop(now){ const cv=$("thCv"), pv=$("thPv"); const s=pv.clientWidth, M=50, S2=s+2*M; const d=window.devicePixelRatio||1;
+  if(cv.width!==Math.round(S2*d)){ cv.width=Math.round(S2*d); cv.height=Math.round(S2*d); }
+  const c=cv.getContext("2d"); c.setTransform(d,0,0,d,0,0); c.clearRect(0,0,S2,S2); c.translate(M,M);
   const dt=Math.min(.05,(now-(thLast||now))/1000); thLast=now; const pt=thPrevT?(now-thPrevT)/1000:99;
-  if(pt<2.2){ // 色を押した直後：結果画面のプレビュー（紙吹雪 → 消える）
-    pv.classList.add("prev"); const a=pt<.9?1:Math.max(0,1-(pt-.9)/.25);
-    if(a>0){ c.globalAlpha=a; for(const [col,pts] of CONF){ c.fillStyle=col; c.beginPath(); for(let i=0;i<pts.length;i+=2){ const x=pts[i]*s, y=pts[i+1]*s; i?c.lineTo(x,y):c.moveTo(x,y);} c.closePath(); c.fill(); } c.globalAlpha=1; }
-  } else { pv.classList.remove("prev");
-    thAngle+=1.57*dt; if(now-thShuf>=100){ thShuf=now; const keep=balls; initBalls(); thBalls=balls; balls=keep; }
-    const cx=s*.499, cy=s*.452, R=s*.323, hr=R*.156; c.strokeStyle="#fff"; c.lineCap="butt"; const fy=cy+R*1.32;
-    c.lineWidth=s*.0106; c.beginPath(); c.moveTo(cx-R*.347,cy+R); c.lineTo(cx-R*.435,fy); c.moveTo(cx+R*.347,cy+R); c.lineTo(cx+R*.435,fy); c.stroke();
-    c.lineCap="round"; c.lineWidth=s*.0155; c.beginPath(); c.moveTo(cx-R*.592,fy); c.lineTo(cx+R*.592,fy); c.stroke();
-    c.save(); c.beginPath(); c.arc(cx,cy,R,0,Math.PI*2); c.clip(); for(const b of thBalls){ c.fillStyle=b.c; c.beginPath(); c.arc(cx+b.x*R,cy+b.y*R,BR*R,0,Math.PI*2); c.fill(); } c.restore();
-    c.lineWidth=s*.013; for(let i=0;i<3;i++){ const a=thAngle+i*Math.PI*2/3; c.beginPath(); c.moveTo(cx+Math.cos(a)*hr,cy+Math.sin(a)*hr); c.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R); c.stroke(); }
-    c.lineWidth=s*.029; c.beginPath(); c.arc(cx,cy,R,0,Math.PI*2); c.stroke();
-    c.fillStyle=getComputedStyle($("thm")).getPropertyValue("--tp").trim()||thSel; c.lineWidth=s*.0188; c.beginPath(); c.arc(cx,cy,hr,0,Math.PI*2); c.fill(); c.stroke(); }
+  const col=getComputedStyle($("thm")).getPropertyValue("--tp").trim()||thSel;
+  const cx=s*.499, cy=s*.452, R=s*.323, hr=R*.156;
+  const showing=pt<3.45; if(!showing){ thAngle+=1.57*dt; if(now-thShuf>=100){ thShuf=now; const keep=balls; initBalls(); thBalls=balls; balls=keep; } }
+  // ガラポン
+  c.strokeStyle="#fff"; c.lineCap="butt"; const fy=cy+R*1.32;
+  c.lineWidth=s*.0106; c.beginPath(); c.moveTo(cx-R*.347,cy+R); c.lineTo(cx-R*.435,fy); c.moveTo(cx+R*.347,cy+R); c.lineTo(cx+R*.435,fy); c.stroke();
+  c.lineCap="round"; c.lineWidth=s*.0155; c.beginPath(); c.moveTo(cx-R*.592,fy); c.lineTo(cx+R*.592,fy); c.stroke();
+  c.save(); c.beginPath(); c.arc(cx,cy,R,0,Math.PI*2); c.clip(); for(const b of thBalls){ c.fillStyle=b.c; c.beginPath(); c.arc(cx+b.x*R,cy+b.y*R,BR*R,0,Math.PI*2); c.fill(); } c.restore();
+  c.lineWidth=s*.013; for(let i=0;i<3;i++){ const a=thAngle+i*Math.PI*2/3; c.beginPath(); c.moveTo(cx+Math.cos(a)*hr,cy+Math.sin(a)*hr); c.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R); c.stroke(); }
+  c.lineWidth=s*.029; c.beginPath(); c.arc(cx,cy,R,0,Math.PI*2); c.stroke();
+  c.fillStyle=col; c.lineWidth=s*.0188; c.beginPath(); c.arc(cx,cy,hr,0,Math.PI*2); c.fill(); c.stroke();
+  if(showing){
+    let rr, sc;
+    if(pt<3.1){ const k=Math.min(1,pt/.25); rr=(7+68*Math.pow(k,1.9))/100*s; const u=Math.min(1,pt/.4); sc=.05+.95*(u<.5?1.28*u:1-.36*Math.pow((1-u)/.5,2)); }
+    else { const k=Math.min(1,(pt-3.1)/.32); rr=(75/100*s)*(1-k*k); sc=0; }
+    const full=pt>=.25&&pt<3.1;
+    c.save(); const rad=19, rect=()=>{ c.beginPath(); c.moveTo(rad,0); c.arcTo(s,0,s,s,rad); c.arcTo(s,s,0,s,rad); c.arcTo(0,s,0,0,rad); c.arcTo(0,0,s,0,rad); c.closePath(); };
+    rect(); c.clip(); c.beginPath(); c.arc(cx,cy,Math.max(.1,rr),0,Math.PI*2); c.fillStyle="#fff"; c.fill(); c.restore();
+    const ca=pt<1.3?1:Math.max(0,1-(pt-1.3)/.25);
+    if(sc>0){ c.save(); if(!full){ c.beginPath(); c.arc(cx,cy,Math.max(.1,rr),0,Math.PI*2); c.clip(); }
+      c.translate(cx,cy); c.scale(sc,sc); c.translate(-cx,-cy);
+      if(ca>0){ c.globalAlpha=ca; for(const [cc,pts] of CONF){ c.fillStyle=cc; c.beginPath(); for(let i=0;i<pts.length;i+=2){ const x=pts[i]*s, y=pts[i+1]*s; i?c.lineTo(x,y):c.moveTo(x,y);} c.closePath(); c.fill(); } c.globalAlpha=1; }
+      c.fillStyle=col; c.font='800 25px "Hiragino Sans",-apple-system,sans-serif'; c.textAlign="center"; c.textBaseline="middle"; c.fillText("プレビュー画面",cx,cy); c.restore(); }
+  } else thPrevT=0;
   if(!$("thm").hidden) thRaf=requestAnimationFrame(thLoop); }
 $("evThm").onclick=()=>{ thSel=evTmp.theme; $("thm").style.setProperty("--tp",thSel); thPrevT=0; drawThm(); $("thm").querySelector(".tsc").scrollTop=0; pushPg($("thm")); cancelAnimationFrame(thRaf); thLast=0; thRaf=requestAnimationFrame(thLoop); };
 $("thX").onclick=()=>{ popPg($("thm")); };
@@ -833,7 +850,7 @@ connect();
 })();
 
 /* 自動アップデート: ホーム画面アプリが古い版を覚えていても、新しい版があれば読み直す */
-const APP_VER="20261206-1920";
+const APP_VER="20261206-1945";
 function checkUpdate(){
   if(!/github\.io$/.test(location.hostname)) return;
   fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
