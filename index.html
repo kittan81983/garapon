@@ -108,6 +108,13 @@ button:focus-visible{outline:3px solid var(--pill);outline-offset:3px}
 .cfm.one .bt{grid-template-columns:1fr;padding:0 21px 6px}
 .cfm.one .bt button{height:46px;font-size:13px}
 .cfm.one .cn{display:none}
+/* iOS 18以前（iPhone 11 Proなど）の本物の確認画面（スクショから1ポイント単位で測った値） */
+.classic .cfm .box{top:50.6%;width:320px;max-width:calc(100% - 40px);height:250px;border-radius:13px;padding:16.5px 16px 16px}
+.classic .cfm h3{font:700 20px/24px -apple-system,"Hiragino Sans",sans-serif;color:#ff3b30}
+.classic .cfm:not(.one) p{font:700 14px/20px -apple-system,"Hiragino Sans",sans-serif;letter-spacing:.01em}
+.classic .cfm .bt{gap:16px}
+.classic .cfm button{height:40px;border-radius:10px;font:700 14px -apple-system,"Hiragino Sans",sans-serif;letter-spacing:.03em}
+.classic .cfm .cn{background:#f4f4f4;color:#8e8e93}
 @keyframes cfmbg{from{background:rgba(0,0,0,0)}}
 @keyframes cfmin{from{opacity:0;transform:translate(-50%,-50%) scale(1.08)}}
 /* ---- sort menu (↑↓) ---- */
@@ -719,7 +726,7 @@ function closeCfm(){ cancelAnimationFrame(cfmRaf); const c=$("cfm"); c.hidden=tr
 $("btnBulk").onclick=()=>{ if(busy) return; if(exhausted()){ noMoreBox(); return; } if(S.askBulk===false){ doBulk(); return; } confirmBox("メッセージ","#000","すべての賞品を一括抽選しますか？","一括抽選",doBulk); };
 
 /* reset with in-page confirm (tap twice) */
-$("btnReset").onclick=()=>{ if(busy) return; if(S.askReset===false){ drawn=[]; render(); sendState(); return; } confirmBox("注意","#ff383c","抽選結果をリセットしますか？<br>この操作は取り消すことができません","リセット",()=>{ drawn=[]; render(); sendState(); }); };
+$("btnReset").onclick=()=>{ if(busy) return; if(S.askReset===false){ drawn=[]; render(); sendState(); return; } confirmBox("注意","#ff3b30","抽選結果をリセットしますか？<br>この操作は取り消すことができません","リセット",()=>{ drawn=[]; render(); sendState(); }); };
 $("cfmNo").onclick=()=>{ closeCfm(); cfmAction=null; };
 $("cfmYes").onclick=()=>{ closeCfm(); const a=cfmAction; cfmAction=null; a&&a(); };
 
@@ -915,7 +922,7 @@ if(document.readyState==="complete") setTimeout(connect,300); else addEventListe
 })();
 
 /* 自動アップデート: ホーム画面アプリが古い版を覚えていても、新しい版があれば読み直す */
-const APP_VER="20261208-0215";
+const APP_VER="20261208-0230";
 function checkUpdate(){
   if(!/github\.io$/.test(location.hostname)) return;
   fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
