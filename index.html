@@ -139,6 +139,17 @@ button:focus-visible{outline:3px solid var(--pill);outline-offset:3px}
 .sdlg .lk{height:50px;display:grid;place-items:center;font-weight:800;font-size:11.5px;color:#111;border-bottom:1px solid #f0f0f0;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%}
 .sdlg .lk:last-child{border-bottom:0}
 .sdlg .lk.red{color:#ff383c}
+.cbr{display:none}
+/* iOS 18以前（iPhone 11 Proなど）の本物の設定の小窓（スクショから1ポイント単位で測った値） */
+.classic .cbr{display:inline}
+.classic .sdlg .box{top:50.6%;width:320px;max-width:calc(100% - 40px);border-radius:13px}
+.classic .sdlg h3{height:49.3px;font-size:20px;font-weight:700;color:#454b5b;border-bottom:.5px solid #c6c6c8}
+.classic .sdlg .r{height:50px;padding:0 14px 0 16.3px;font-size:14.3px;font-weight:700;color:#454b5b;line-height:20px;border-bottom:0}
+.classic .sdlg .r .v{color:var(--pink);font-size:15px;padding-right:2.6px}
+.classic .sdlg .tg{width:51px}
+.classic .sdlg .tg.on::after{left:22px}
+.classic .sdlg .lk{height:50.3px;font-size:14.3px;font-weight:700;color:#454b5b;border-bottom:0;border-top:.5px solid #c6c6c8}
+.classic .sdlg .lk.red{color:#ff3b30}
 .tg{width:62px;height:31px;border-radius:16px;background:#e5e5ea;position:relative;border:0;cursor:pointer;transition:background .2s;flex:none}
 .tg::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
 .tg.on{background:var(--pink)}
@@ -437,8 +448,8 @@ setTimeout(chk,3000); setInterval(chk,15000); document.addEventListener("visibil
   <div class="r"><span>1行あたりの項目数</span><span class="v">四つ</span></div>
   <div class="r"><span>効果音</span><button class="tg on" data-k="se" aria-label="効果音"></button></div>
   <div class="r"><span>BGM</span><button class="tg on" data-k="bgm" aria-label="BGM"></button></div>
-  <div class="r"><span>一括抽選前にメッセージを通知する</span><button class="tg on" data-k="askBulk" aria-label="一括抽選前に通知"></button></div>
-  <div class="r"><span>結果リセット前にメッセージを通知する</span><button class="tg on" data-k="askReset" aria-label="リセット前に通知"></button></div>
+  <div class="r"><span>一括抽選前にメッセージを<br class="cbr">通知する</span><button class="tg on" data-k="askBulk" aria-label="一括抽選前に通知"></button></div>
+  <div class="r"><span>結果リセット前にメッセージを<br class="cbr">通知する</span><button class="tg on" data-k="askReset" aria-label="リセット前に通知"></button></div>
   <button class="lk" id="lkEvent">抽選イベント設定</button>
   <button class="lk" id="lkPdf">抽選結果をエクスポート（PDF）</button>
   <button class="lk red" id="lkDel">抽選イベントを削除</button>
@@ -904,7 +915,7 @@ if(document.readyState==="complete") setTimeout(connect,300); else addEventListe
 })();
 
 /* 自動アップデート: ホーム画面アプリが古い版を覚えていても、新しい版があれば読み直す */
-const APP_VER="20261206-2340";
+const APP_VER="20261208-0215";
 function checkUpdate(){
   if(!/github\.io$/.test(location.hostname)) return;
   fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
